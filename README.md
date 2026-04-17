@@ -1,1 +1,4 @@
-# frontend-hiring-tech-test-template
+# Frontend Technical Test Template
+
+1) `npm install`
+2) `npm run dev`
