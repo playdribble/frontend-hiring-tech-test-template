@@ -1,17 +1,3 @@
-<script setup lang="ts">
-import { onMounted, ref } from 'vue';
-import Betslip from './components/betslip/Betslip.vue'
-
-const containers = ref<any[]>([])
-
-onMounted(async () => {
-  const res = await fetch('/api.json')
-  const data = await res.json()
-  containers.value = data.containers
-})
-
-</script>
-
 <template>
   <div class="max-w-254 mx-auto text-white">
     <header class="bg-carbon-950 p-6 border-b border-carbon-600 mb-6">
@@ -34,6 +20,42 @@ onMounted(async () => {
     </main>
   </div>
 </template>
+
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue';
+import Betslip from './components/betslip/Betslip.vue'
+
+const containers = ref<any[]>([])
+const apiFiles = ['/api-1.json', '/api-2.json', '/api-3.json', '/api-4.json', '/api-5.json']
+
+let refreshTimer: ReturnType<typeof setInterval> | undefined
+
+const API_TIMEOUT_MS = 2 * 1000 // Feel free to change if annoying during development.
+
+// We rotate through the local api snapshot files on a timer to mimic a live API
+// pushing updated odds. This keeps the demo setup simple while still exercising
+// the UI against changing data, without needing a real backend or websocket feed.
+const fetchContainers = async () => {
+  const randomFile = apiFiles[Math.floor(Math.random() * apiFiles.length)]
+  const res = await fetch(randomFile)
+  const data = await res.json()
+  containers.value = data.containers
+}
+
+/**
+ * On mount, start the interval
+ */
+onMounted(() => {
+  fetchContainers()
+  refreshTimer = setInterval(fetchContainers, API_TIMEOUT_MS)
+})
+
+onUnmounted(( )=> {
+  clearInterval(refreshTimer)
+})
+
+</script>
+
 <style>
 
 </style>
