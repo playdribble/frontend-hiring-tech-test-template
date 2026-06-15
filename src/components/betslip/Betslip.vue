@@ -10,7 +10,7 @@
       <div class="flex flex-row space-x-2">
         <span>1.4</span> <!-- Odds-->
         <span>-</span> <!-- Odds direction indicator use ▲ for up and ▼ for down -->
-        <button class="text-red-500 font-bold">[Remove]</button>
+        <button class="text-red-500 font-bold">[Remove]</button> <!-- Use either [Remove] or 'x' - up to you. -->
       </div>
     </div>
     <span class="text-gray-400 text-xs">South Africa ODI vs New Zealand ODI</span> <!-- {home_team} vs {away_team}-->
